@@ -62,6 +62,7 @@ nav {
 .nav__links {
   text-decoration: none;
   font-size: 14px;
+  font-weight: 600;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -101,13 +102,15 @@ nav {
 .nav__logo--title {
   font-size: 25px;
   padding-right: 100px;
+  font-weight: 900;
+  letter-spacing: 0.6;
 }
 .nav__link--primary {
   background-color: #6415ff;
   color: white;
   border: none;
-  border-radius: 10px;
-  padding: 10px;
+  border-radius: 500px;
+  padding: 12px 32px;
   margin-left: 10px;
 }
 .nav__logo {
@@ -207,16 +210,26 @@ header .row {
 }
 .header__description {
   font-size: 20px;
-  width: 40%;
+  width: 80%;
   line-height: 1.5;
   margin-bottom: 50px;
 }
 
+.header__description h1 {
+  font-size: 48px;
+  line-height: 1.25;
+}
+
 .header__email {
+  width: 100%;
+  height: 68px;
+  max-width: 448px;
   display: flex;
   position: relative;
   align-items: center;
   margin-top: 20px;
+  justify-content: flex-end;
+  align-items: center;
 }
 
 .header__customers--title {
@@ -232,25 +245,45 @@ header .row {
 
 .header__email input {
   width: 100%;
-  border: 2px solid lightgray;
-  padding: 10px 15px;
-  border-radius: 20px;
+  height: 100%;
+  box-sizing: border-box;
+  border-radius: 500px;
+  border: 2px solid rgb(229, 231, 235);
+  padding: 20px 175px 20px 24px;
+  color: rgb(36, 62, 99);
+  font-size: 16px;
+  font-weight: 500;
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  transition: border-color 300ms;
 }
 
 .header__email input:hover {
   border: 2px solid gray;
 }
 
-.header__email--btn button {
-  position: absolute;
-  right: 8px;
-  top: 50%;
-  transform: translateY(-50%);
-  cursor: pointer;
+.header__email--btn {
+  z-index: 2;
+  position: relative;
+  justify-content: flex-end;
+  margin: 8px;
+  height: calc(100% - 16px);
+  border-radius: 500px;
+  width: 160px;
+  border: none;
+  background-color: #6415ff;
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  transition: all 300ms ease;
 }
 
-.header__email--btn button:hover {
+.header__email--btn:hover {
   background-color: #4110a4;
+  cursor: pointer;
 }
 
 .para__description {
@@ -294,31 +327,33 @@ FEATURES ↓
 
 h2 {
   padding-top: 5px;
-  font-size: 30px;
+  font-size: 48px;
 }
 
 h4 {
-  font-size: 15px;
+  font-size: 16px;
   padding-bottom: 20px;
 }
 
 .section__para {
-  padding-top: 20px;
-  display: flex;
-  align-items: center;
+  max-width: 576px;
+  text-align: center;
+  margin: 16px auto 0;
+  line-height: 1.625;
 }
 
 .section__Wrapper {
   display: flex;
   flex-wrap: wrap;
+  margin-top: 40px;
 }
 
 .feature {
   width: calc(100% / 3);
   display: flex;
-  padding-top: 30px;
-  padding-left: 10px;
   align-items: flex-start;
+  padding: 32px 24px;
+  box-sizing: border-box;
 }
 h1 {
   font-size: 20px;
@@ -1007,7 +1042,7 @@ footer {
 }
 
 .start__blob--4 {
-   position: absolute;
+  position: absolute;
   border-radius: 50%;
   width: 175px;
   height: 175px;
@@ -1038,7 +1073,35 @@ MOBILE RESPONSIVENESS ↓
   footer {
     padding: 80px 32px;
   }
+  .nav__links {
+    display: none;
+  }
+  .feature {
+    width: 100%;
+  }
+  .steps__description {
+    width: 100%;
+  }
+  .steps__img--wrapper {
+    width: 100%;
+  }
+  .steps__img {
+    width: 100%;
+  }
+  .class__plans {
+    flex-direction: column;
+  }
+  .plan__one,
+  .plan__two,
+  .plan__three {
+    width: 100%;
+  }
+  .footer__bottom {
+    flex-direction: column;
+    gap: 15px;
+  }
 }
+
 
 @media (max-width: 768px) {
   #quality .row,
@@ -1065,5 +1128,46 @@ MOBILE RESPONSIVENESS ↓
   }
   main {
     margin-bottom: 80px;
+  }
+  .header__email {
+    flex-direction: column;
+    height: auto;
+  }
+  .header__email input {
+    position: static;
+    padding: 16px 32px;
+  }
+  .header__email--btn {
+    width: 100%;
+    margin: 16px 0 0 0;
+    padding: 16px 0;
+  }
+  .start__row {
+    flex-direction: column;
+    text-align: center;
+  }
+  .start__title,
+  .start__button {
+    width: 100%;
+    justify-content: center;
+  }
+  .start__container {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .start__buttons {
+    position: static;
+    width: 100%;
+  }
+
+  .footer__column {
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 5px;
+  }
+
+  .footer__title {
+    padding-top: 10px;
   }
 }
